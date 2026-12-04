@@ -6,7 +6,7 @@ HEX_FILE = bc250-smu-unlock/bc250_smu/patches.hex
 HEX_GEN = gen_patches.py
 
 # Source files
-SRCS = main.c smu.c unlock.c patches.c
+SRCS = main.c smu.c unlock.c patches.c madt.c
 
 # Include directories for yoppeh-efi submodule (MIT Licensed)
 INCLUDES = -I. -I yoppeh-efi -DEFI_PLATFORM=1

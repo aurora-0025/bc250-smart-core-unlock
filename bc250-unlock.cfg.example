@@ -1,0 +1,23 @@
+# Optional configuration for BC-250 Core Unlocker EFI Utility
+# Copy to \EFI\BOOT\bc250-unlock.cfg (or \bc250-unlock.cfg) on your EFI System Partition.
+# All settings are optional — without this file, auto-detection is used.
+
+# Core disabling mode (via ACPI MADT, OS-agnostic):
+#   disable=auto   (default) Auto-detect factory-harvested bad core from stock mask:
+#                            - 0x77 (standard) -> 8 cores active
+#                            - 0x7B / 0x7D / 0xB7 / 0xD7 / 0xE7 -> 7 cores active (bad core hidden)
+#                            - Core 0 bad (0x7E) or 2+ bad cores -> safely stays on 6 cores
+#   disable=none   Keep all 8 cores enabled (ignore auto-detected bad core)
+#   disable=2      Explicitly hide physical core 2 (useful if a 0x77 spare core is unstable;
+#                  supports comma-separated core indices 1-7, e.g. disable=3 or disable=2,7;
+#                  Core 0 / BSP is never disabled)
+disable=auto
+
+# Boot status display countdown in seconds (0..30):
+#   delay=5        (default) Show status for up to 5 seconds; press any key to continue immediately
+#   delay=0        Instant boot (no pause; status is still saved to UEFI variable Bc250LastStatus)
+delay=5
+
+# Safety override (advanced):
+#   force=1        Unlock to 0xFF even if auto-detection sees Core 0 bad or 2+ defective cores
+# force=1
